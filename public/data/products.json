@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ag-001",
+    "name": "Steam Iron 2200W",
+    "category": "Home Appliances",
+    "price": "$39.00",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Fast-heating 2200W ceramic soleplate steam iron with vertical steam burst, anti-drip system, and self-cleaning function.",
+    "inStock": true
+  },
+  {
+    "id": "ag-002",
+    "name": "Stainless Steel Electric Kettle",
+    "category": "Kitchen Appliances",
+    "price": "$29.00",
+    "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "1.7L cordless electric kettle with rapid boil technology, auto shut-off, and boil-dry protection.",
+    "inStock": true
+  },
+  {
+    "id": "ag-003",
+    "name": "2-Slice Pop-Up Toaster",
+    "category": "Kitchen Appliances",
+    "price": "$34.00",
+    "image": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Wide-slot 2-slice toaster with 6 browning levels, defrost/reheat settings, and removable crumb tray.",
+    "inStock": true
+  },
+  {
+    "id": "ag-004",
+    "name": "Ionic Hair Dryer 1800W",
+    "category": "Personal Care",
+    "price": "$45.00",
+    "image": "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Lightweight 1800W ionic hair dryer with 3 heat settings, 2 speed modes, cool-shot button, and concentrator nozzle.",
+    "inStock": true
+  },
+  {
+    "id": "ag-005",
+    "name": "Cordless Stick Vacuum Cleaner",
+    "category": "Home Appliances",
+    "price": "$149.00",
+    "image": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Powerful cordless stick vacuum with HEPA filtration, LED floor brush, and up to 40 minutes of runtime.",
+    "inStock": true
+  },
+  {
+    "id": "ag-006",
+    "name": "Multi-Speed Mixer Grinder",
+    "category": "Kitchen Appliances",
+    "price": "$79.00",
+    "image": "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "750W heavy-duty mixer grinder with 3 stainless steel jars for wet grinding, dry grinding, and blending.",
+    "inStock": true
+  }
+]
