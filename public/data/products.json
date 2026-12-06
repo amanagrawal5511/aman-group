@@ -31,9 +31,9 @@
     "name": "Stainless Steel Electric Kettle 1.8L",
     "category": "Kitchen Appliances",
     "price": "₹1,199",
-    "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+    "image": "assets/images/products/electric-kettle.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+      "assets/images/products/electric-kettle.jpg"
     ],
     "description": "1.8L cordless stainless steel electric kettle with 1500W rapid boil, 360-degree swivel base, auto shut-off, and boil-dry safety protection.",
     "inStock": true
@@ -57,9 +57,9 @@
     "name": "4K Ultra HD Smart LED TV 43\"",
     "category": "Televisions",
     "price": "₹28,990",
-    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
+    "image": "assets/images/products/smart-tv.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80"
+      "assets/images/products/smart-tv.jpg"
     ],
     "description": "43-inch 4K UHD Smart LED TV with HDR10 support, Dolby Audio 20W speakers, built-in Wi-Fi, 3 HDMI ports, and bezel-less display for cinematic home entertainment.",
     "inStock": true
@@ -122,9 +122,9 @@
     "name": "Karvi Heavy-Duty Atta Chakki (2 HP)",
     "category": "Semi-Commercial",
     "price": "₹21,500",
-    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "image": "assets/images/products/atta-chakki-2hp.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      "assets/images/products/atta-chakki-2hp.jpg"
     ],
     "description": "High-output 2 HP copper-winding flour mill capable of grinding 15–20 kg/hr. Ideal for large families, hostels, and small businesses with low-noise cabinet.",
     "inStock": true
