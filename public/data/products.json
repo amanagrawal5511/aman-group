@@ -1,74 +1,145 @@
 [
   {
-    "id": "ag-001",
-    "name": "Steam Iron 2200W",
-    "category": "Home Appliances",
-    "price": "$39.00",
-    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
-    ],
-    "description": "Fast-heating 2200W ceramic soleplate steam iron with vertical steam burst, anti-drip system, and self-cleaning function.",
-    "inStock": true
-  },
-  {
-    "id": "ag-002",
-    "name": "Stainless Steel Electric Kettle",
+    "id": "elec-001",
+    "business": "aman-electricals",
+    "name": "Heavy-Duty Mixer Grinder 750W",
     "category": "Kitchen Appliances",
-    "price": "$29.00",
-    "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
-    ],
-    "description": "1.7L cordless electric kettle with rapid boil technology, auto shut-off, and boil-dry protection.",
-    "inStock": true
-  },
-  {
-    "id": "ag-003",
-    "name": "2-Slice Pop-Up Toaster",
-    "category": "Kitchen Appliances",
-    "price": "$34.00",
-    "image": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80"
-    ],
-    "description": "Wide-slot 2-slice toaster with 6 browning levels, defrost/reheat settings, and removable crumb tray.",
-    "inStock": true
-  },
-  {
-    "id": "ag-004",
-    "name": "Ionic Hair Dryer 1800W",
-    "category": "Personal Care",
-    "price": "$45.00",
-    "image": "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=800&q=80"
-    ],
-    "description": "Lightweight 1800W ionic hair dryer with 3 heat settings, 2 speed modes, cool-shot button, and concentrator nozzle.",
-    "inStock": true
-  },
-  {
-    "id": "ag-005",
-    "name": "Cordless Stick Vacuum Cleaner",
-    "category": "Home Appliances",
-    "price": "$149.00",
-    "image": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80",
-    "images": [
-      "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80"
-    ],
-    "description": "Powerful cordless stick vacuum with HEPA filtration, LED floor brush, and up to 40 minutes of runtime.",
-    "inStock": true
-  },
-  {
-    "id": "ag-006",
-    "name": "Multi-Speed Mixer Grinder",
-    "category": "Kitchen Appliances",
-    "price": "$79.00",
+    "price": "₹3,499",
     "image": "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=80",
     "images": [
       "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=80"
     ],
-    "description": "750W heavy-duty mixer grinder with 3 stainless steel jars for wet grinding, dry grinding, and blending.",
+    "description": "Powerful 750W copper-motor mixer grinder with 3 stainless steel jars (liquidizing, dry grinding, and chutney). Overload protection and 3-speed rotary control for effortless daily kitchen prep.",
+    "inStock": true
+  },
+  {
+    "id": "elec-002",
+    "business": "aman-electricals",
+    "name": "Steam Iron 2200W Ceramic",
+    "category": "Home Care",
+    "price": "₹1,899",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Fast-heating 2200W steam iron with non-stick ceramic soleplate, vertical steam burst, anti-drip technology, and self-cleaning function for crisp, wrinkle-free clothes.",
+    "inStock": true
+  },
+  {
+    "id": "elec-003",
+    "business": "aman-electricals",
+    "name": "Stainless Steel Electric Kettle 1.8L",
+    "category": "Kitchen Appliances",
+    "price": "₹1,199",
+    "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "1.8L cordless stainless steel electric kettle with 1500W rapid boil, 360-degree swivel base, auto shut-off, and boil-dry safety protection.",
+    "inStock": true
+  },
+  {
+    "id": "elec-004",
+    "business": "aman-electricals",
+    "name": "High-Speed Ceiling Fan 1200mm",
+    "category": "Cooling & Air",
+    "price": "₹2,450",
+    "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Energy-efficient 1200mm ceiling fan with double ball-bearing motor, wide aerodynamic blades for high air delivery, and rust-resistant powder-coated finish.",
+    "inStock": true
+  },
+  {
+    "id": "elx-001",
+    "business": "aman-electronics",
+    "name": "4K Ultra HD Smart LED TV 43\"",
+    "category": "Televisions",
+    "price": "₹28,990",
+    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "43-inch 4K UHD Smart LED TV with HDR10 support, Dolby Audio 20W speakers, built-in Wi-Fi, 3 HDMI ports, and bezel-less display for cinematic home entertainment.",
+    "inStock": true
+  },
+  {
+    "id": "elx-002",
+    "business": "aman-electronics",
+    "name": "Double Door Frost-Free Refrigerator 260L",
+    "category": "Refrigerators",
+    "price": "₹24,490",
+    "image": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "260-liter 3-Star inverter frost-free double door refrigerator with convertible freezer mode, toughened glass shelves, and stabilizer-free operation.",
+    "inStock": true
+  },
+  {
+    "id": "elx-003",
+    "business": "aman-electronics",
+    "name": "Fully Automatic Front Load Washing Machine 7kg",
+    "category": "Washing Machines",
+    "price": "₹29,990",
+    "image": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "7kg inverter front-load washing machine with 1200 RPM spin speed, inbuilt heater for hygienic steam wash, and 15 fabric-care wash programs.",
+    "inStock": true
+  },
+  {
+    "id": "elx-004",
+    "business": "aman-electronics",
+    "name": "1.5 Ton 5-Star Inverter Split AC",
+    "category": "Air Conditioners",
+    "price": "₹36,500",
+    "image": "https://images.unsplash.com/photo-1631545806609-35d4ae44043d?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1631545806609-35d4ae44043d?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "1.5 Ton 5-Star dual-inverter split AC with 100% copper condenser, PM 2.5 air filter, turbo cooling mode, and ultra-quiet operation.",
+    "inStock": true
+  },
+  {
+    "id": "karvi-001",
+    "business": "karvi",
+    "name": "Karvi Domestic Automatic Atta Chakki (1 HP)",
+    "category": "Domestic Flour Mill",
+    "price": "₹14,990",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Fully automatic 1 HP domestic atta chakki with stainless steel grinding chamber, 7–10 kg/hr capacity, child-safety lock, and 6-jali set for wheat, besan, bajra, and spices.",
+    "inStock": true
+  },
+  {
+    "id": "karvi-002",
+    "business": "karvi",
+    "name": "Karvi Heavy-Duty Atta Chakki (2 HP)",
+    "category": "Semi-Commercial",
+    "price": "₹21,500",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "High-output 2 HP copper-winding flour mill capable of grinding 15–20 kg/hr. Ideal for large families, hostels, and small businesses with low-noise cabinet.",
+    "inStock": true
+  },
+  {
+    "id": "karvi-003",
+    "business": "karvi",
+    "name": "Karvi Tabletop Compact Atta Chakki",
+    "category": "Domestic Flour Mill",
+    "price": "₹11,490",
+    "image": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Space-saving tabletop atta chakki with 100% copper motor, overload protector, and easy-to-clean stainless steel hopper for fresh, nutritious flour at home.",
     "inStock": true
   }
 ]

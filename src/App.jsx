@@ -11,7 +11,42 @@ const FALLBACK_IMAGE =
     </svg>`
   );
 
+const BUSINESSES = [
+  {
+    id: 'aman-electricals',
+    name: 'Aman Electricals',
+    tagline: 'Kitchen & Home Electricals',
+    description:
+      'Reliable everyday electricals including heavy-duty mixer grinders, steam irons, electric kettles, and high-speed ceiling fans.',
+    badge: 'Electricals',
+  },
+  {
+    id: 'aman-electronics',
+    name: 'Aman Electronics',
+    tagline: 'Smart TVs & Large Appliances',
+    description:
+      'Modern home electronics featuring 4K Smart LED TVs, frost-free refrigerators, front-load washing machines, and inverter ACs.',
+    badge: 'Electronics',
+  },
+  {
+    id: 'karvi',
+    name: 'Karvi',
+    tagline: 'Domestic & Commercial Atta Chakki',
+    description:
+      'Authentic, durable automatic atta chakki (flour mills) built with stainless steel chambers and 100% copper motors for fresh flour.',
+    badge: 'Atta Chakki',
+  },
+];
+
+const VALID_PAGES = new Set(['aman-group', ...BUSINESSES.map((b) => b.id)]);
+
+function getPageFromHash() {
+  const hash = window.location.hash.replace('#', '').trim();
+  return VALID_PAGES.has(hash) ? hash : 'aman-group';
+}
+
 export default function App() {
+  const [activePage, setActivePage] = useState(getPageFromHash);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -39,6 +74,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const onHashChange = () => {
+      setActivePage(getPageFromHash());
+      setActiveCategory('All');
+      setSearchQuery('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedProduct(null);
@@ -55,14 +101,33 @@ export default function App() {
     };
   }, [selectedProduct]);
 
+  const navigateTo = (pageId) => {
+    window.location.hash = pageId;
+    setActivePage(pageId);
+    setActiveCategory('All');
+    setSearchQuery('');
+    setNavOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const currentBusiness = useMemo(
+    () => BUSINESSES.find((b) => b.id === activePage) || null,
+    [activePage]
+  );
+
+  const businessProducts = useMemo(() => {
+    if (!currentBusiness) return [];
+    return products.filter((p) => p.business === currentBusiness.id);
+  }, [products, currentBusiness]);
+
   const categories = useMemo(
-    () => ['All', ...new Set(products.map((p) => p.category))],
-    [products]
+    () => ['All', ...new Set(businessProducts.map((p) => p.category))],
+    [businessProducts]
   );
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return products.filter((product) => {
+    return businessProducts.filter((product) => {
       const matchesCategory =
         activeCategory === 'All' || product.category === activeCategory;
       const matchesSearch =
@@ -72,7 +137,7 @@ export default function App() {
         product.category.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [products, activeCategory, searchQuery]);
+  }, [businessProducts, activeCategory, searchQuery]);
 
   const openModal = (product) => {
     setSelectedProduct(product);
@@ -92,7 +157,14 @@ export default function App() {
       {/* Navigation */}
       <header className="navbar">
         <div className="container nav-inner">
-          <a href="#home" className="brand">
+          <a
+            href="#aman-group"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('aman-group');
+            }}
+          >
             <span className="brand-mark">AG</span>
             <span className="brand-name">Aman Group</span>
           </a>
@@ -107,178 +179,250 @@ export default function App() {
             <span />
           </button>
           <nav className={`nav-links${navOpen ? ' open' : ''}`}>
-            <a href="#home" onClick={() => setNavOpen(false)}>Home</a>
-            <a href="#products" onClick={() => setNavOpen(false)}>Products</a>
-            <a href="#about" onClick={() => setNavOpen(false)}>About</a>
-            <a href="#contact" className="nav-cta" onClick={() => setNavOpen(false)}>
-              Contact Us
+            <a
+              href="#aman-group"
+              className={activePage === 'aman-group' ? 'active-link' : ''}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('aman-group');
+              }}
+            >
+              Aman Group
             </a>
+            {BUSINESSES.map((biz) => (
+              <a
+                key={biz.id}
+                href={`#${biz.id}`}
+                className={activePage === biz.id ? 'active-link' : ''}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(biz.id);
+                }}
+              >
+                {biz.name}
+              </a>
+            ))}
           </nav>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section id="home" className="hero">
-        <div className="container hero-inner">
-          <span className="hero-badge">Quality Products &bull; Trusted Service</span>
-          <h1>
-            Discover Our Curated Collection at{' '}
-            <span className="highlight">Aman Group</span>
-          </h1>
-          <p className="hero-subtitle">
-            Explore reliable electrical appliances and everyday essentials designed for modern homes.
-          </p>
-          <div className="hero-actions">
-            <a href="#products" className="btn btn-primary">
-              Browse Products
-            </a>
-            <a href="#contact" className="btn btn-secondary">
-              Get in Touch
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Showcase */}
-      <section id="products" className="products-section">
-        <div className="container">
-          <div className="section-header">
-            <h2>Our Products</h2>
-            <p>Browse by category or search for what you need.</p>
-          </div>
-
-          <div className="catalog-controls">
-            <div className="search-box">
-              <svg
-                className="search-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <input
-                type="search"
-                placeholder="Search products..."
-                aria-label="Search products"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+      {/* Page 1: Aman Group Overview */}
+      {activePage === 'aman-group' ? (
+        <>
+          <section className="hero">
+            <div className="container hero-inner">
+              <span className="hero-badge">Quality Products &bull; Trusted Service</span>
+              <h1>
+                Welcome to <span className="highlight">Aman Group</span>
+              </h1>
+              <p className="hero-subtitle">
+                A trusted house of three specialized businesses—delivering reliable
+                electricals, modern home electronics, and authentic Karvi atta chakki
+                machines.
+              </p>
+              <div className="hero-actions">
+                <a href="#businesses" className="btn btn-primary">
+                  Explore Our Businesses
+                </a>
+                <a href="#contact" className="btn btn-secondary">
+                  Contact Us
+                </a>
+              </div>
             </div>
+          </section>
 
-            <div className="category-filters" role="tablist" aria-label="Product categories">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  className={`filter-btn${category === activeCategory ? ' active' : ''}`}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {loading ? (
-            <div className="empty-state">
-              <p>Loading products...</p>
-            </div>
-          ) : error ? (
-            <div className="empty-state">
-              <p>{error}</p>
-            </div>
-          ) : filteredProducts.length === 0 ? (
-            <div className="empty-state">
-              <p>No products matched your search. Try another keyword or category.</p>
-            </div>
-          ) : (
-            <div className="product-grid">
-              {filteredProducts.map((product) => {
-                const primaryImage =
-                  product.image || (product.images && product.images[0]) || FALLBACK_IMAGE;
-
-                return (
-                  <article
-                    key={product.id}
-                    className="product-card"
-                    tabIndex={0}
-                    onClick={() => openModal(product)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openModal(product);
-                      }
-                    }}
-                  >
-                    <div className="product-image-wrap">
-                      <img
-                        src={primaryImage}
-                        alt={product.name}
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = FALLBACK_IMAGE;
+          <section id="businesses" className="businesses-section">
+            <div className="container">
+              <div className="section-header">
+                <h2>Our 3 Businesses</h2>
+                <p>Select a business below to browse its complete product catalog.</p>
+              </div>
+              <div className="business-grid">
+                {BUSINESSES.map((biz) => {
+                  const count = products.filter((p) => p.business === biz.id).length;
+                  return (
+                    <article
+                      key={biz.id}
+                      className="business-card"
+                      onClick={() => navigateTo(biz.id)}
+                    >
+                      <div className="business-card-top">
+                        <span className="product-category">{biz.badge}</span>
+                        <span className="business-count">{count} Products</span>
+                      </div>
+                      <h3>{biz.name}</h3>
+                      <p className="business-tagline">{biz.tagline}</p>
+                      <p className="business-desc">{biz.description}</p>
+                      <button
+                        type="button"
+                        className="btn btn-primary business-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateTo(biz.id);
                         }}
-                      />
-                    </div>
-                    <div className="product-body">
-                      <div className="product-meta">
-                        <span className="product-category">{product.category}</span>
-                        <span
-                          className={`stock-badge ${
-                            product.inStock ? 'in-stock' : 'out-of-stock'
-                          }`}
-                        >
-                          {product.inStock ? 'In Stock' : 'Out of Stock'}
-                        </span>
-                      </div>
-                      <h3 className="product-title">{product.name}</h3>
-                      <p className="product-desc">{product.description}</p>
-                      <div className="product-footer">
-                        <span className="product-price">
-                          {product.price || 'Request Quote'}
-                        </span>
-                        <span className="product-link">View Details &rarr;</span>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+                      >
+                        View {biz.name} &rarr;
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
-          )}
-        </div>
-      </section>
+          </section>
 
-      {/* About Section */}
-      <section id="about" className="about-section">
-        <div className="container about-inner">
-          <div className="about-content">
-            <h2>About Aman Group</h2>
-            <p>
-              At <strong>Aman Group</strong>, we focus on delivering reliable, well-crafted
-              products with transparent pricing and responsive customer support. Whether you
-              are outfitting a workspace or upgrading your home, our catalog is curated to
-              bring lasting value.
-            </p>
+          <section id="about" className="about-section">
+            <div className="container about-inner">
+              <div className="about-content">
+                <h2>About Aman Group</h2>
+                <p>
+                  At <strong>Aman Group</strong>, we bring together three dedicated
+                  divisions—<strong>Aman Electricals</strong>,{' '}
+                  <strong>Aman Electronics</strong>, and <strong>Karvi</strong>—to serve
+                  homes and businesses with genuine products, transparent pricing in ₹, and
+                  dependable after-sales support.
+                </p>
+              </div>
+              <div className="about-stats">
+                <div className="stat-card">
+                  <span className="stat-value">3</span>
+                  <span className="stat-label">Businesses</span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-value">100%</span>
+                  <span className="stat-label">Quality Checked</span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-value">Direct</span>
+                  <span className="stat-label">Customer Support</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      ) : (
+        /* Pages 2, 3, 4: Individual Business Product Catalog */
+        <section className="products-section">
+          <div className="container">
+            <div className="page-breadcrumb">
+              <button
+                type="button"
+                className="back-link"
+                onClick={() => navigateTo('aman-group')}
+              >
+                &larr; Back to Aman Group
+              </button>
+            </div>
+
+            <div className="section-header">
+              <span className="hero-badge">{currentBusiness?.tagline}</span>
+              <h2>{currentBusiness?.name}</h2>
+              <p>{currentBusiness?.description}</p>
+            </div>
+
+            <div className="catalog-controls">
+              <div className="search-box">
+                <svg
+                  className="search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  placeholder={`Search in ${currentBusiness?.name}...`}
+                  aria-label="Search products"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+
+              <div className="category-filters" role="tablist" aria-label="Product categories">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    className={`filter-btn${category === activeCategory ? ' active' : ''}`}
+                    onClick={() => setActiveCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="empty-state">
+                <p>Loading products...</p>
+              </div>
+            ) : error ? (
+              <div className="empty-state">
+                <p>{error}</p>
+              </div>
+            ) : filteredProducts.length === 0 ? (
+              <div className="empty-state">
+                <p>No products matched your search. Try another keyword or category.</p>
+              </div>
+            ) : (
+              <div className="product-grid">
+                {filteredProducts.map((product) => {
+                  const primaryImage =
+                    product.image || (product.images && product.images[0]) || FALLBACK_IMAGE;
+
+                  return (
+                    <article
+                      key={product.id}
+                      className="product-card"
+                      tabIndex={0}
+                      onClick={() => openModal(product)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openModal(product);
+                        }
+                      }}
+                    >
+                      <div className="product-image-wrap">
+                        <img
+                          src={primaryImage}
+                          alt={product.name}
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.src = FALLBACK_IMAGE;
+                          }}
+                        />
+                      </div>
+                      <div className="product-body">
+                        <div className="product-meta">
+                          <span className="product-category">{product.category}</span>
+                          <span
+                            className={`stock-badge ${
+                              product.inStock ? 'in-stock' : 'out-of-stock'
+                            }`}
+                          >
+                            {product.inStock ? 'In Stock' : 'Out of Stock'}
+                          </span>
+                        </div>
+                        <h3 className="product-title">{product.name}</h3>
+                        <p className="product-desc">{product.description}</p>
+                        <div className="product-footer">
+                          <span className="product-price">
+                            {product.price || 'Request Quote'}
+                          </span>
+                          <span className="product-link">View Details &rarr;</span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          <div className="about-stats">
-            <div className="stat-card">
-              <span className="stat-value">100%</span>
-              <span className="stat-label">Quality Checked</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-value">Fast</span>
-              <span className="stat-label">Order Inquiries</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-value">Direct</span>
-              <span className="stat-label">Customer Support</span>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Contact Section */}
       <section id="contact" className="contact-section">
@@ -292,13 +436,13 @@ export default function App() {
               <span className="contact-title">Email Us</span>
               <span className="contact-detail">info@amangroup.example.com</span>
             </a>
-            <a href="tel:+1234567890" className="contact-card">
+            <a href="tel:+919876543210" className="contact-card">
               <span className="contact-title">Call / WhatsApp</span>
-              <span className="contact-detail">+1 (234) 567-890</span>
+              <span className="contact-detail">+91 98765 43210</span>
             </a>
             <div className="contact-card">
               <span className="contact-title">Business Hours</span>
-              <span className="contact-detail">Mon – Sat, 9:00 AM – 6:00 PM</span>
+              <span className="contact-detail">Mon – Sat, 9:00 AM – 7:00 PM</span>
             </div>
           </div>
         </div>
@@ -309,10 +453,27 @@ export default function App() {
         <div className="container footer-inner">
           <p>&copy; {new Date().getFullYear()} Aman Group. All rights reserved.</p>
           <div className="footer-links">
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a
+              href="#aman-group"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('aman-group');
+              }}
+            >
+              Aman Group
+            </a>
+            {BUSINESSES.map((biz) => (
+              <a
+                key={biz.id}
+                href={`#${biz.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(biz.id);
+                }}
+              >
+                {biz.name}
+              </a>
+            ))}
           </div>
         </div>
       </footer>
